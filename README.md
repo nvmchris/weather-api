@@ -19,3 +19,5 @@ Required repository settings:
 - Variable `AZURE_WEBAPP_NAME`: name of the Azure Web App
 - Variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`: managed identity used for the passwordless (OIDC) Azure login
 - Secret `DISCORD_WEBHOOK`: Discord webhook URL for run notifications
+
+Releases are created automatically for tags like `v1.0.0`.
