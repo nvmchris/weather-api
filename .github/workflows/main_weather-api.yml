@@ -81,3 +81,16 @@ jobs:
         with:
           files: weather-api-${{ github.ref_name }}.zip
           generate_release_notes: true
+
+  notify:
+    runs-on: ubuntu-latest
+    needs: [ build, deploy, release ]
+    if: always() # run even when an earlier job failed
+    steps:
+      - name: Discord-Nachricht senden
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+          title: "Weather-API: ${{ github.ref_name }}"
+          description: "Ausgelöst von ${{ github.actor }}"
