@@ -17,4 +17,5 @@ Then open `http://localhost:<port>/WeatherForecast`.
 Every push to `main` builds the app and deploys it to an Azure Web App.
 Required repository settings:
 - Variable `AZURE_WEBAPP_NAME`: name of the Azure Web App
-- Secret `AZURE_WEBAPP_PUBLISH_PROFILE`: publish profile of the Web App
+- Variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`: managed identity used for the passwordless (OIDC) Azure login
+- Secret `DISCORD_WEBHOOK`: Discord webhook URL for run notifications
