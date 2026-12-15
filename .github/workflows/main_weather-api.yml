@@ -63,7 +63,7 @@ jobs:
       - name: Smoke-Test der API
         uses: jtalk/url-health-check-action@v5
         with:
-          url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}/WeatherForecastXYZ
+          url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}/WeatherForecast
           max-attempts: 15
           retry-delay: 15s
           retry-all: true # also retry on HTTP errors like 404 while the app starts
